@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Anniversary 🤍</title>
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ff9ecf,#ffe6f2,#ffffff);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+#passwordScreen{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:linear-gradient(135deg,#ff4d88,#ff9ecf);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+color:white;
+text-align:center;
+}
+
+.card{
+width:90%;
+max-width:420px;
+background:rgba(255,255,255,0.85);
+backdrop-filter:blur(10px);
+border-radius:25px;
+padding:30px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,0.15);
+position:relative;
+}
+
+.slide{display:none;}
+.active{display:block;}
+
+h1{color:#ff2e7a;}
+p{font-size:14px;line-height:1.6;}
+
+button{
+margin-top:12px;
+padding:8px 16px;
+border:none;
+border-radius:20px;
+background:#ff4d88;
+color:white;
+cursor:pointer;
+}
+
+.photo img{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:50%;
+box-shadow:0 0 20px rgba(255,77,136,0.5);
+margin-bottom:10px;
+cursor:pointer;
+}
+
+.secret{
+opacity:0;
+transition:1s;
+font-size:13px;
+color:#ff2e7a;
+}
+
+.long-text{
+font-size:13px;
+text-align:left;
+min-height:180px;
+white-space:pre-line;
+}
+
+.popup{
+position:fixed;
+top:0;left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+max-width:300px;
+}
+
+.countdown{font-size:13px;margin-top:10px;}
+
+#cinematic{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:black;
+color:white;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9998;
+text-align:center;
+font-size:20px;
+padding:20px;
+}
+</style>
+</head>
+<body>
+
+<div id="passwordScreen">
+<h2>masukin tanggal jadian kita 🤍</h2>
+<input type="password" id="passwordInput" placeholder="contoh: 2 maret"
+style="padding:8px;border-radius:20px;border:none;text-align:center;">
+<button onclick="checkPassword()">buka 🤍</button>
+<p id="errorText"></p>
+</div>
+
+<div class="card">
+
+<div class="slide active">
+<div class="photo">
+<img src="ft1.jpg" id="secretPhoto">
+</div>
+<p id="secretMessage" class="secret">
+aku selalu pilih kamu, bahkan di semesta lain 🤍
+</p>
+<h1>Happy 1 Year 🤍</h1>
+<p>klik next yaa sayanggg</p>
+<button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<div class="slide">
+<h1>Untuk Kamu 🤍</h1>
+<div class="long-text" id="typingText"></div>
+<button onclick="prevSlide()">⬅ Back</button>
+<button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<div class="slide">
+<h1>Open When 🤍</h1>
+<button onclick="showLetter('sad')">open when you're sad</button><br>
+<button onclick="showLetter('miss')">open when you miss me</button><br>
+<button onclick="showLetter('fight')">open when we fight</button><br>
+<button onclick="prevSlide()">⬅ Back</button>
+<button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<div class="slide">
+<h1>Forever Us 🤍</h1>
+<div class="countdown" id="timer"></div>
+<button onclick="prevSlide()">⬅ Back</button>
+</div>
+
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-content" id="popupContent"></div>
+</div>
+
+<div id="cinematic">
+<p id="cinematicText"></p>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function checkPassword(){
+const input=document.getElementById("passwordInput").value.toLowerCase();
+if(input==="2 maret"){
+document.getElementById("passwordScreen").style.display="none";
+startMusic();
+}else{
+document.getElementById("errorText").innerText="tanggalnya salah sayang 🥺";
+}
+}
+
+function startMusic(){
+const music=document.getElementById("bgMusic");
+music.volume=0;
+music.play().catch(()=>{});
+let fade=setInterval(()=>{
+if(music.volume<1){
+music.volume+=0.02;
+}else{
+clearInterval(fade);
+}
+},200);
+}
+
+let currentSlide=0;
+const slides=document.querySelectorAll(".slide");
+
+function showSlide(i){
+slides.forEach(s=>s.classList.remove("active"));
+slides[i].classList.add("active");
+if(i===1) startTyping();
+if(i===3) setTimeout(startCinematic,4000);
+}
+
+function nextSlide(){
+if(currentSlide<slides.length-1){
+currentSlide++;
+showSlide(currentSlide);
+}
+}
+
+function prevSlide(){
+if(currentSlide>0){
+currentSlide--;
+showSlide(currentSlide);
+}
+}
+
+let clickCount=0;
+document.getElementById("secretPhoto").addEventListener("click",function(){
+clickCount++;
+if(clickCount===5){
+document.getElementById("secretMessage").style.opacity="1";
+if(navigator.vibrate) navigator.vibrate(300);
+}
+});
+
+const text=`hayyy sayang 🤍 happy 1 tahun kitaaa 🥺
+makasih udah lewatin semuanya bareng aku.
+aku selalu bersyukur punya kamu.
+i love you always 🤍`;
+
+function startTyping(){
+let el=document.getElementById("typingText");
+el.innerHTML="";
+let i=0;
+let interval=setInterval(()=>{
+if(i<text.length){
+el.innerHTML+=text.charAt(i);
+i++;
+}else clearInterval(interval);
+},30);
+}
+
+function showLetter(type){
+let message="";
+if(type==="sad") message="aku selalu disini yaa 🤍 kamu ga sendiri.";
+if(type==="miss") message="aku juga kangen kamu 🥺";
+if(type==="fight") message="kita lawan masalahnya bareng 🤍";
+
+document.getElementById("popupContent").innerHTML=
+"<p>"+message+"</p><button onclick='closePopup()'>close</button>";
+document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+function getNextAnniversary(){
+const now=new Date();
+let year=now.getFullYear();
+let next=new Date(year,2,2);
+if(now>next) next=new Date(year+1,2,2);
+return next;
+}
+
+function updateCountdown(){
+const now=new Date().getTime();
+const nextAnniv=getNextAnniversary().getTime();
+const distance=nextAnniv-now;
+const days=Math.floor(distance/(1000*60*60*24));
+const hours=Math.floor((distance/(1000*60*60))%24);
+const minutes=Math.floor((distance/1000/60)%60);
+const seconds=Math.floor((distance/1000)%60);
+document.getElementById("timer").innerHTML=
+days+" hari "+hours+" jam "+minutes+" menit "+seconds+" detik";
+}
+setInterval(updateCountdown,1000);
+
+function startCinematic(){
+const cine=document.getElementById("cinematic");
+const textEl=document.getElementById("cinematicText");
+cine.style.display="flex";
+
+const lines=[
+"1 tahun berlalu...",
+"kita masih disini 🤍",
+"dan aku masih milih kamu.",
+"bukan cuma hari ini...",
+"tapi setiap hari."
+];
+
+let i=0,char=0;
+function type(){
+if(i<lines.length){
+if(char<lines[i].length){
+textEl.innerHTML+=lines[i].charAt(char);
+char++;
+setTimeout(type,40);
+}else{
+textEl.innerHTML+="<br><br>";
+i++;char=0;
+setTimeout(type,800);
+}
+}
+}
+type();
+}
+</script>
+
+</body>
+</html>
